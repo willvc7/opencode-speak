@@ -1,0 +1,47 @@
+{
+  "name": "opencode-speak",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Text-to-Speech plugin for OpenCode using Microsoft Edge TTS",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/willvc7/opencode-speak.git"
+  },
+  "bugs": {
+    "url": "https://github.com/willvc7/opencode-speak/issues"
+  },
+  "homepage": "https://github.com/willvc7/opencode-speak#readme",
+  "main": "dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "lint": "eslint src/ tests/",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@opencode-ai/plugin": "^1.14.24",
+    "edge-tts-universal": "^1.4.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.0.1",
+    "eslint": "^10.6.0",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.9.4",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.62.1",
+    "vitest": "^3.0.0"
+  }
+}
