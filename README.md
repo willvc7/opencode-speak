@@ -73,17 +73,73 @@ To pass voice parameters, use the tuple syntax:
 }
 ```
 
+### Setting up the `/speak` slash command
+
+The plugin registers a **tool** that the AI model can call automatically. To also make `/speak` appear in the Desktop command list (so you can trigger it manually), add a command definition:
+
+**Option A — Markdown file (recommended):**
+
+Copy `commands/speak.md` to your OpenCode config directory:
+
+```bash
+# macOS / Linux
+mkdir -p ~/.config/opencode/commands
+cp commands/speak.md ~/.config/opencode/commands/speak.md
+
+# Windows (PowerShell)
+$null = New-Item -ItemType Directory -Force "$env:USERPROFILE\.config\opencode\commands"
+copy commands\speak.md "$env:USERPROFILE\.config\opencode\commands\speak.md"
+```
+
+**Option B — JSON config:**
+
+Add a `command` section to your `opencode.json`:
+
+```json
+{
+  "command": {
+    "speak": {
+      "template": "Call the speak tool to read aloud: $ARGUMENTS",
+      "description": "Convert text to speech"
+    }
+  }
+}
+```
+
+After this, restart OpenCode. You will see `/speak` in the slash command list.
+
+> **Note:** The `/speak` command expands into a prompt and sends it to the AI, which then calls the `speak` tool. This uses one LLM round-trip.
+
 ## Usage
 
-In an OpenCode conversation, simply ask the assistant to read the response aloud (e.g., "Please read this out loud"). The `speak` tool will be triggered automatically.
+This plugin works in two ways:
+
+### 1. AI-triggered (no setup needed)
+
+Simply ask the assistant to read something aloud — the AI will automatically call the `speak` tool:
+
+> *"Please read this out loud."*
+> *"朗讀這段文字。"*
+> *"Can you pronounce this for me?"*
+
+### 2. Manual via `/speak` (requires slash command setup above)
+
+After completing the slash command setup, type `/speak` in the chat input:
+
+```
+/speak Hello, I am now speaking!
+/speak 大家好，這是一段中文語音測試。
+```
 
 ### Verification
+
 After installation, you can verify that the plugin is working by calling the `speak` tool directly in a conversation:
 
 ```
 /speak "Hello, I am now speaking!"
 ```
-If you hear the audio, the plugin is configured correctly.
+
+If you hear audio, the plugin is configured correctly.
 
 ## Use Cases
 
@@ -93,13 +149,21 @@ If you hear the audio, the plugin is configured correctly.
 
 ## Troubleshooting
 
-If the assistant does not speak:
-1.  **Check Dependencies**: Ensure `ffplay` (Windows/Linux) or `afplay` (macOS) is available in your system path.
-    - Test in your terminal:
-        - `ffplay -version` (Windows/Linux)
-        - `afplay` (macOS)
-2.  **Permissions**: Ensure your terminal or editor has permission to play audio.
-3.  **Logs**: Check the OpenCode logs for any error messages related to the `speak` tool.
+### `/speak` does not appear in the command list
+- Ensure you have completed the [slash command setup](#setting-up-the-speak-slash-command)
+- Verify `commands/speak.md` exists in your OpenCode config directory
+- Restart OpenCode after adding the command file
+
+### The AI does not speak
+1. **Check Dependencies**: Ensure `ffplay` (Windows/Linux) or `afplay` (macOS) is available in your system path.
+   - Test in your terminal:
+       - `ffplay -version` (Windows/Linux)
+       - `afplay` (macOS)
+2. **Permissions**: Ensure your terminal or editor has permission to play audio.
+3. **Logs**: Check the OpenCode logs for any error messages related to the `speak` tool.
+
+### Background dependency install failed
+See the [fixing background dependency errors](#fixing-background-dependency-errors) section above.
 
 ## Configuration
 
