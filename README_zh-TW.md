@@ -6,7 +6,7 @@
   <img alt="Node" src="https://img.shields.io/badge/node-%3E%3D18-brightgreen?logo=node.js">
 </p>
 
-[English](README-complete.md) | 繁體中文
+[English](README.md) | 繁體中文
 
 這是 [OpenCode](https://opencode.ai) 的文字轉語音 (TTS) 插件，使用 Microsoft Edge TTS（透過 [edge-tts-universal](https://github.com/egoriyaa/edge-tts-universal)）。
 
